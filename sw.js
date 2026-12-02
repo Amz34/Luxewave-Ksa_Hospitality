@@ -1,66 +1,66 @@
-// LuxeWave KSA Service Worker (PWA Offline & Caching Engine)
-const CACHE_NAME = 'luxewave-b2b-v1.2';
+// LuxeWave KSA Service Worker (PWA Offline & Fast Caching Engine)
+const CACHE_NAME = 'luxewave-b2b-v1.3';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './assets/logo.png',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/og.jpg',
-  './assets/img/hero.jpg',
-  './assets/img/amenities.jpg',
-  './assets/img/mattresses.jpg',
-  './assets/img/linen.jpg',
-  './assets/img/prayer.jpg',
-  './assets/img/towels.jpg'
+  './assets/logo.webp',
+  './assets/img/hero.webp'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(STATIC_ASSETS);
-    })
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
   );
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => {
-      return Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      );
-    })
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))
+    )
   );
   self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  // Network first, falling back to cache
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
+  const url = new URL(req.url);
+  // Skip cross-origin video/API range requests so streaming/APIs aren't buffered by SW
+  if (url.origin !== self.location.origin || req.headers.has('range')) {
+    return;
+  }
+
+  // Network-first for HTML navigations so deployments show up immediately
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Stale-While-Revalidate for local static assets (images, icons, manifest)
   event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        // Cache successful responses for GET requests
-        if (networkResponse && networkResponse.status === 200) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
         }
-        return networkResponse;
-      })
-      .catch(() => {
-        return caches.match(event.request).then((cachedResponse) => {
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-          if (event.request.mode === 'navigate') {
-            return caches.match('./index.html');
-          }
-        });
-      })
+        return res;
+      }).catch(() => cached);
+      return cached || networkFetch;
+    })
   );
 });

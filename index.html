@@ -23,21 +23,24 @@
 <meta name="apple-mobile-web-app-title" content="LuxeWave">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Luxe Wave","url":"https://amz34.github.io/Luxewave-Ksa_Hospitality/","logo":"https://amz34.github.io/Luxewave-Ksa_Hospitality/assets/logo.png","description":"Wholesale supplier of premium guest amenities, bed and bath linen, mattresses and room essentials for hotels and serviced apartments in Saudi Arabia.","telephone":"+966-57-426-8856","email":"contact@luxewave.pp.ua","address":{"@type":"PostalAddress","addressLocality":"Riyadh","addressCountry":"SA"},"identifier":"CR 7050248579","sameAs":["https://www.linkedin.com/company/luxewave-ksa"]}
 </script>
 <style>
-
+@font-face{font-family:'Playfair Fallback';src:local('Georgia'),local('Times New Roman');size-adjust:106%;ascent-override:96%;descent-override:24%;line-gap-override:0%}
+@font-face{font-family:'DM Sans Fallback';src:local('Arial'),local('Helvetica Neue'),local('Segoe UI');size-adjust:101%;ascent-override:95%;descent-override:24%;line-gap-override:0%}
 :root{
   --ink:#0B1B3D; --ink-2:#122449; --ink-3:#1B3059;
   --gold:#C9A45C; --gold-lt:#E7D3A1; --gold-dk:#A5823C;
   --cream:#F7F5F1; --cream-2:#EFEBE3; --white:#ffffff;
   --tx:#0E1B33; --tx-2:#4A5670; --tx-inv:#E8ECF5; --tx-inv-2:rgba(232,236,245,.72);
   --line:rgba(11,27,61,.12); --line-inv:rgba(201,164,92,.28);
-  --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',system-ui,-apple-system,Segoe UI,sans-serif;
+  --serif:'Playfair Display','Playfair Fallback',Georgia,serif; --sans:'DM Sans','DM Sans Fallback',system-ui,-apple-system,Segoe UI,sans-serif;
   --max:1240px; --r:2px; --r-lg:4px;
   --sh:0 20px 60px rgba(11,27,61,.10); --sh-lg:0 30px 80px rgba(11,27,61,.18);
   --ease:cubic-bezier(.22,.61,.36,1);
@@ -50,7 +53,7 @@ a{color:inherit;text-decoration:none}
 h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.12;letter-spacing:-.01em;margin:0;overflow-wrap:break-word}
 p{margin:0;overflow-wrap:break-word}
 .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
-.section{padding:104px 0;position:relative}
+.section{padding:104px 0;position:relative;content-visibility:auto;contain-intrinsic-size:auto 650px}
 .section--cream{background:var(--cream)}
 .section--ink,.section--navy{background:var(--ink);color:var(--tx-inv)}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
@@ -291,8 +294,10 @@ html[dir="rtl"] .pwa-banner{left:auto;right:16px}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;background:var(--ink);padding:150px 0 70px}
-.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
-.hero-bg video{width:100%;height:100%;object-fit:cover;transform:scale(1.06);display:block}
+.hero-bg{position:absolute;inset:0;z-index:0;overflow:hidden;will-change:transform}
+.hero-bg img.hero-poster,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);display:block}
+.hero-bg video{opacity:0;transition:opacity .7s ease;pointer-events:none}
+.hero-bg video.is-ready{opacity:1}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(8,18,42,.94) 0%,rgba(8,18,42,.86) 34%,rgba(8,18,42,.55) 62%,rgba(8,18,42,.34) 100%)}
 .hero-inner{position:relative;z-index:2;width:100%}
 .hero-kicker{display:inline-flex;align-items:center;gap:12px;font-size:11.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-lt);font-weight:600;margin-bottom:22px}
@@ -844,7 +849,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
   </div>
   <div class="bar">
     <a class="brand" href="#home" aria-label="Luxe Wave home">
-      <img src="assets/logo.png" alt="Luxe Wave — premium hospitality supply" width="1011" height="240">
+      <img src="assets/logo.webp" alt="Luxe Wave — premium hospitality supply" width="1000" height="240" decoding="async">
     </a>
     <nav class="desktop-nav" aria-label="Desktop Primary Navigation">
       <ul class="nav-links">
@@ -876,7 +881,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
 <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation Drawer">
   <div class="drawer-head">
     <a class="drawer-brand" href="#home" aria-label="Luxe Wave Home">
-      <img src="assets/logo.png" alt="Luxe Wave" width="130" height="31">
+      <img src="assets/logo.webp" alt="Luxe Wave" width="130" height="31" decoding="async">
     </a>
     <div class="drawer-actions">
       <button type="button" class="lang-btn lang-btn--sm" id="drawerLangToggle" aria-label="Switch Language">
@@ -915,9 +920,8 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
 <!-- ═══════════════ HERO ═══════════════ -->
 <section class="hero" id="home">
   <div class="hero-bg">
-    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/img/hero.jpg">
-      <source src="https://cdn.shopify.com/videos/c/vp/d1326402c0fc472aa02aa21ed96cfe24/d1326402c0fc472aa02aa21ed96cfe24.HD-720p-1.6Mbps-92328796.mp4" type="video/mp4">
-    </video>
+    <img class="hero-poster" src="assets/img/hero.webp" alt="" width="1440" height="810" fetchpriority="high" decoding="sync">
+    <video id="heroVideo" muted loop playsinline preload="none" poster="assets/img/hero.webp" data-src="https://cdn.shopify.com/videos/c/vp/d1326402c0fc472aa02aa21ed96cfe24/d1326402c0fc472aa02aa21ed96cfe24.HD-720p-1.6Mbps-92328796.mp4"></video>
   </div>
   <div class="hero-inner wrap">
     <p class="hero-kicker">Hotel Amenities · Saudi Arabia</p>
@@ -971,7 +975,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
         </div>
       </div>
       <div class="about-media reveal">
-        <img src="assets/img/lobby.jpg" alt="Luxury hotel lobby supplied by Luxe Wave" loading="lazy" width="1600" height="900">
+        <img src="assets/img/lobby.webp" alt="Luxury hotel lobby supplied by Luxe Wave" loading="lazy" decoding="async" width="1200" height="675">
         <div class="about-badge">
           <div class="n">135+</div>
           <div class="l">Properties served</div>
@@ -991,7 +995,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
     </div>
     <div class="cat-grid">
       <article class="cat reveal">
-        <div class="cat-img"><span class="cat-num">01</span><img src="assets/img/linen.jpg" alt="Hotel bed linen" loading="lazy"></div>
+        <div class="cat-img"><span class="cat-num">01</span><img src="assets/img/linen.webp" alt="Hotel bed linen" loading="lazy" decoding="async" width="720" height="900"></div>
         <div class="cat-body">
           <h3>Bed Linen</h3>
           <p>Sheets · Duvets · Toppers · Pillows — hospitality grade, long-wash resilient.</p>
@@ -999,7 +1003,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
         </div>
       </article>
       <article class="cat reveal">
-        <div class="cat-img"><span class="cat-num">02</span><img src="assets/img/towels.jpg" alt="Hotel bath towels" loading="lazy"></div>
+        <div class="cat-img"><span class="cat-num">02</span><img src="assets/img/towels.webp" alt="Hotel bath towels" loading="lazy" decoding="async" width="720" height="900"></div>
         <div class="cat-body">
           <h3>Bath Linen</h3>
           <p>Towels · Bath Mats · Robes — plush, absorbent, colour-fast laundry cycles.</p>
@@ -1007,7 +1011,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
         </div>
       </article>
       <article class="cat reveal">
-        <div class="cat-img"><span class="cat-num">03</span><img src="assets/img/amenities.jpg" alt="Guest amenities bottles" loading="lazy"></div>
+        <div class="cat-img"><span class="cat-num">03</span><img src="assets/img/amenities.webp" alt="Guest amenities bottles" loading="lazy" decoding="async" width="720" height="900"></div>
         <div class="cat-body">
           <h3>Guest Amenities</h3>
           <p>Fragrance &amp; non-fragrance sets, GMPC-certified production, private label ready.</p>
@@ -1015,7 +1019,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
         </div>
       </article>
       <article class="cat reveal">
-        <div class="cat-img"><span class="cat-num">04</span><img src="assets/img/mattresses.jpg" alt="Premium hotel mattress" loading="lazy"></div>
+        <div class="cat-img"><span class="cat-num">04</span><img src="assets/img/mattresses.webp" alt="Premium hotel mattress" loading="lazy" decoding="async" width="720" height="900"></div>
         <div class="cat-body">
           <h3>Premium Mattresses</h3>
           <p>The Oasis Cotton range — four models, built for thousands of stays.</p>
@@ -1023,7 +1027,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
         </div>
       </article>
       <article class="cat reveal">
-        <div class="cat-img"><span class="cat-num">05</span><img src="assets/img/bathroom.jpg" alt="Hotel bathroom fittings" loading="lazy"></div>
+        <div class="cat-img"><span class="cat-num">05</span><img src="assets/img/bathroom.webp" alt="Hotel bathroom fittings" loading="lazy" decoding="async" width="720" height="900"></div>
         <div class="cat-body">
           <h3>Bathroom Fittings</h3>
           <p>Mirrors · Holders · Stands · LED fixtures — matched to your room spec.</p>
@@ -1032,7 +1036,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
       </article>
 
       <article class="cat reveal">
-        <div class="cat-img"><span class="cat-num">06</span><img src="assets/img/safe.jpg" alt="In-room electronic safe" loading="lazy"></div>
+        <div class="cat-img"><span class="cat-num">06</span><img src="assets/img/safe.webp" alt="In-room electronic safe" loading="lazy" decoding="async" width="720" height="900"></div>
         <div class="cat-body">
           <h3>Room Essentials</h3>
           <p>Electronic safes · Hair dryers · Dispensers · Door hardware.</p>
@@ -1040,7 +1044,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
         </div>
       </article>
       <article class="cat reveal">
-        <div class="cat-img"><span class="cat-num">07</span><img src="assets/img/inroom.jpg" alt="In-room tea and coffee set" loading="lazy"></div>
+        <div class="cat-img"><span class="cat-num">07</span><img src="assets/img/inroom.webp" alt="In-room tea and coffee set" loading="lazy" decoding="async" width="720" height="900"></div>
         <div class="cat-body">
           <h3>In-Room Dining</h3>
           <p>Kettles · Trays · Crockery · Cutlery · Glassware.</p>
@@ -1048,7 +1052,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
         </div>
       </article>
       <article class="cat reveal">
-        <div class="cat-img"><span class="cat-num">08</span><img src="assets/img/housekeeping.jpg" alt="Housekeeping trolley with linens" loading="lazy"></div>
+        <div class="cat-img"><span class="cat-num">08</span><img src="assets/img/housekeeping.webp" alt="Housekeeping trolley with linens" loading="lazy" decoding="async" width="720" height="900"></div>
         <div class="cat-body">
           <h3>Housekeeping</h3>
           <p>Trolleys · Carts · Signage — the operational backbone of every floor.</p>
@@ -1056,7 +1060,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
         </div>
       </article>
       <article class="cat reveal">
-        <div class="cat-img"><span class="cat-num">09</span><img src="assets/img/prayer.jpg" alt="Prayer rug in a hotel room corner" loading="lazy"></div>
+        <div class="cat-img"><span class="cat-num">09</span><img src="assets/img/prayer.webp" alt="Prayer rug in a hotel room corner" loading="lazy" decoding="async" width="720" height="900"></div>
         <div class="cat-body">
           <h3>Islamic Essentials</h3>
           <p>Prayer rugs · Qurans · Qibla signs — placed with respect, in every room.</p>
@@ -1073,7 +1077,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
   <div class="wrap">
     <div class="about-grid">
       <div class="about-media reveal">
-        <img src="assets/img/furniture.jpg" alt="Hotel room furniture and wardrobe detail" loading="lazy">
+        <img src="assets/img/furniture.webp" alt="Hotel room furniture and wardrobe detail" loading="lazy" decoding="async" width="720" height="900">
       </div>
       <div class="about-copy reveal">
         <p class="eyebrow">Full Scope Supply</p>
@@ -1105,7 +1109,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
           <a class="btn btn--gold" href="https://wa.me/966574268856?text=Salam%20Luxe%20Wave%2C%20please%20send%20the%20Oasis%20Cotton%20mattress%20specifications%20and%20prices." target="_blank" rel="noopener">Request Specifications</a>
         </div>
       </div>
-      <div class="reveal"><img src="assets/img/mattresses.jpg" alt="Oasis Cotton premium hospitality mattress" loading="lazy"></div>
+      <div class="reveal"><img src="assets/img/mattresses.webp" alt="Oasis Cotton premium hospitality mattress" loading="lazy" decoding="async" width="720" height="900"></div>
     </div>
     <div class="matt-grid">
       <article class="matt reveal">
@@ -1144,7 +1148,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
     <div class="holy-grid reveal">
       <div class="holy-card">
         <div class="holy-card-img-wrap">
-          <img src="assets/img/linen.jpg" alt="High-turnover 100% Egyptian Cotton Bed Linen" class="holy-card-img" loading="lazy">
+          <img src="assets/img/linen.webp" alt="High-turnover 100% Egyptian Cotton Bed Linen" class="holy-card-img" loading="lazy" decoding="async" width="720" height="900">
         </div>
         <div class="holy-card-body">
           <span class="holy-badge">High-Turnover Durability</span>
@@ -1160,7 +1164,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
 
       <div class="holy-card">
         <div class="holy-card-img-wrap">
-          <img src="assets/img/amenities.jpg" alt="Tamper-proof Wall Dispensers and Eco Kits" class="holy-card-img" loading="lazy">
+          <img src="assets/img/amenities.webp" alt="Tamper-proof Wall Dispensers and Eco Kits" class="holy-card-img" loading="lazy" decoding="async" width="720" height="900">
         </div>
         <div class="holy-card-body">
           <span class="holy-badge">Rapid Turnover (&lt; 7 Mins)</span>
@@ -1176,7 +1180,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
 
       <div class="holy-card">
         <div class="holy-card-img-wrap">
-          <img src="assets/img/mattresses.jpg" alt="Contract Hospitality Mattresses for Holy Sites" class="holy-card-img" loading="lazy">
+          <img src="assets/img/mattresses.webp" alt="Contract Hospitality Mattresses for Holy Sites" class="holy-card-img" loading="lazy" decoding="async" width="720" height="900">
         </div>
         <div class="holy-card-body">
           <span class="holy-badge">Civil Defense Compliant</span>
@@ -1192,7 +1196,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
 
       <div class="holy-card">
         <div class="holy-card-img-wrap">
-          <img src="assets/img/prayer.jpg" alt="Luxury Prayer Mats & VIP Amenities" class="holy-card-img" loading="lazy">
+          <img src="assets/img/prayer.webp" alt="Luxury Prayer Mats & VIP Amenities" class="holy-card-img" loading="lazy" decoding="async" width="720" height="900">
         </div>
         <div class="holy-card-body">
           <span class="holy-badge">VIP Pilgrim Suite Set</span>
@@ -1320,7 +1324,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
         </ol>
       </div>
       <div class="why-media reveal">
-        <img src="assets/img/logistics.jpg" alt="Luxe Wave supply warehouse" loading="lazy" width="1600" height="900">
+        <img src="assets/img/logistics.webp" alt="Luxe Wave supply warehouse" loading="lazy" decoding="async" width="1200" height="675">
       </div>
     </div>
   </div>
@@ -1496,7 +1500,7 @@ footer.foot{background:#08122A;color:var(--tx-inv-2);padding:70px 0 28px;border-
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <img class="foot-logo" src="assets/logo.png" alt="Luxe Wave" width="1011" height="240">
+        <img class="foot-logo" src="assets/logo.webp" alt="Luxe Wave" width="1000" height="240" loading="lazy" decoding="async">
         <p class="foot-blurb">Premium guest amenities, bed and bath linen, mattresses and room essentials — supplied to 4-star and 5-star hospitality across Saudi Arabia.</p>
         <a class="btn btn--gold btn--sm" style="margin-top:20px" href="https://wa.me/966574268856?text=Salam%20Luxe%20Wave%2C%20I%20would%20like%20a%20quotation." target="_blank" rel="noopener">WhatsApp Us</a>
       </div>
@@ -2153,39 +2157,65 @@ chatHuman.addEventListener('click', () => {
 
 // ─── PARALLAX HERO ───
 const hero = document.querySelector('.hero');
-window.addEventListener('scroll', () => {
-  const scrolled = window.scrollY;
-  const bg = hero.querySelector('.hero-bg');
-  if (bg && scrolled < window.innerHeight) {
-    bg.style.transform = `translateY(${scrolled * 0.3}px)`;
-  }
-});
+const heroBg = hero ? hero.querySelector('.hero-bg') : null;
+let parallaxTicking = false;
+if (heroBg) {
+  window.addEventListener('scroll', () => {
+    if (parallaxTicking) return;
+    parallaxTicking = true;
+    requestAnimationFrame(() => {
+      const scrolled = window.scrollY;
+      if (scrolled < window.innerHeight) {
+        heroBg.style.transform = `translateY(${scrolled * 0.3}px)`;
+      }
+      parallaxTicking = false;
+    });
+  }, { passive: true });
+}
 </script>
 
 <script>
-// ─── HERO VIDEO ───
+// ─── HERO VIDEO (DEFERRED UNTIL IDLE SO LCP IS INSTANT) ───
 (function(){
   var v = document.getElementById('heroVideo');
   var btn = document.getElementById('heroSound');
   if(!v) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ v.pause(); v.removeAttribute('autoplay'); }
-  else {
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var slowNet = conn && (conn.saveData || /^(slow-2g|2g)$/.test(conn.effectiveType || ''));
+  var tryPlay = function(){ var p = v.play(); if(p && p.catch) p.catch(function(){}); };
+  var loadVideo = function(){
+    if(reduce || slowNet || v.dataset.loaded) return;
+    var src = v.getAttribute('data-src');
+    if(!src) return;
+    v.dataset.loaded = '1';
     v.muted = true;
-    var tryPlay = function(){ var p = v.play(); if(p && p.catch) p.catch(function(){}); };
+    v.src = src;
+    v.addEventListener('playing', function(){ v.classList.add('is-ready'); }, {once:true});
     tryPlay();
-    document.addEventListener('visibilitychange', function(){ if(!document.hidden && v.paused) tryPlay(); });
-    document.addEventListener('click', function once(){ tryPlay(); document.removeEventListener('click', once); }, {once:true});
+  };
+  if(reduce){
+    v.pause();
+    v.removeAttribute('autoplay');
+  } else {
+    var scheduleLoad = function(){
+      if('requestIdleCallback' in window) requestIdleCallback(loadVideo, {timeout: 1800});
+      else setTimeout(loadVideo, 1000);
+    };
+    if(document.readyState === 'complete') scheduleLoad();
+    else window.addEventListener('load', scheduleLoad, {once:true});
+    document.addEventListener('visibilitychange', function(){ if(!document.hidden && v.dataset.loaded && v.paused) tryPlay(); });
+    document.addEventListener('click', function once(){ if(!v.dataset.loaded) loadVideo(); tryPlay(); document.removeEventListener('click', once); }, {once:true});
   }
   if(btn && v){
     var setLabel = function(){ btn.textContent = v.muted ? 'Sound on' : 'Sound off'; btn.setAttribute('aria-pressed', v.muted ? 'true' : 'false'); };
     setLabel();
     btn.addEventListener('click', function(){
+      if(!v.dataset.loaded) loadVideo();
       v.muted = !v.muted;
       if(!v.muted){ tryPlay(); }
       setLabel();
     });
-    // if the browser refuses unmuted playback, reflect reality
     v.addEventListener('volumechange', setLabel);
   }
 })();

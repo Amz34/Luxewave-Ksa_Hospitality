@@ -40,17 +40,17 @@
       "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "1-PO Wholesale Store",
-      "short_name": "Wholesale",
-      "description": "Browse 33 Amenities & Contract Bedding",
-      "url": "https://8k6ikq-g6.myshopify.com",
+      "name": "1-PO Wholesale Catalogue",
+      "short_name": "Catalogue",
+      "description": "Browse 9 Categories & 200+ Hotel Essentials",
+      "url": "./#categories",
       "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Instant WhatsApp Quote",
+      "name": "Instant Quote Desk",
       "short_name": "Quote",
       "description": "Direct Procurement VIP Desk",
-      "url": "https://wa.me/966574268856?text=Salam%20LuxeWave%20Team%2C%20requesting%20urgent%20B2B%20hotel%20procurement%20quote",
+      "url": "./#contact",
       "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
     }
   ]

@@ -1,10 +1,13 @@
 // LuxeWave KSA Service Worker (PWA Offline & Fast Caching Engine)
-const CACHE_NAME = 'luxewave-b2b-v1.3';
+const CACHE_NAME = 'luxewave-b2b-v1.4';
 const STATIC_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './assets/logo.webp',
+  './assets/logo-stacked.webp',
+  './assets/logo-mark.webp',
+  './assets/favicon.png',
   './assets/img/hero.webp'
 ];
 
